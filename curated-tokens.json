@@ -2573,6 +2573,16 @@
     },
     {
       "chain_id": "0x534e5f4d41494e",
+      "token_address": "0x06c54f811a04d93b6bc3bd55b5fc33fb5ddd5dcd9e47e3e461438089485fb4a8",
+      "token_name": "LayerZero Bridged HYPE",
+      "token_symbol": "HYPE",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/f7cd23ca2e51b82af681720af37b5158a36fcf564bd4bc8227151853091652d5/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "0x534e5f4d41494e",
       "token_address": "0x0752c64c8430f1a81a8f87e6252a8853cb9428352d585d90b4151cfe3702dcfe",
       "token_name": "Solana",
       "token_symbol": "SOL",
