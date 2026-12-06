@@ -3712,6 +3712,16 @@
       "sort_order": 2
     },
     {
+      "chain_id": "0x534e5f4d41494e",
+      "token_address": "0x039db4cc1c98ebb3e7dbf74b9af26f551a114e8de10dadce764b070386acc779",
+      "token_name": "STARKPad",
+      "token_symbol": "STARKPAD",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/5300fdff9c42eee51a5f95b05613dc189291eff7ecf8fd6b6d1ef9ccb4933ff6/logo",
+      "visibility_priority": 0,
+      "sort_order": 1
+    },
+    {
       "chain_id": "4326",
       "token_address": "0xFAfDdbb3FC7688494971a79cc65DCa3EF82079E7",
       "token_name": "MegaUSD",
