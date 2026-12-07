@@ -4200,6 +4200,17 @@
       "logo_url": "https://raw.githubusercontent.com/EkuboProtocol/default-tokens/main/assets/launchy.svg",
       "visibility_priority": 1,
       "sort_order": 0
+    },
+    {
+      "chain_id": "23448594291968334",
+      "token_address": "0x6b7a08990e0e21f10dd342b9dd236e4492cc3700d76ca3dbb62ba039b0a2157",
+      "token_name": "SANTA BALD",
+      "token_symbol": "QSANTA",
+      "token_decimals": 18,
+      "total_supply": "10000000000000000000000000",
+      "logo_url": "https://raw.githubusercontent.com/EkuboProtocol/default-tokens/main/assets/qsanta-starknet.png",
+      "visibility_priority": -1,
+      "sort_order": -1
     }
   ],
   "bridge_relationships": [
