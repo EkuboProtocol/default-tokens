@@ -4200,6 +4200,16 @@
       "logo_url": "https://raw.githubusercontent.com/EkuboProtocol/default-tokens/main/assets/launchy.svg",
       "visibility_priority": 1,
       "sort_order": 0
+    },
+    {
+      "chain_id": "0x534e5f4d41494e",
+      "token_address": "0x04f914958a70f19e58bd02fef8b7e4058d2356e3d9baa276580f936317f5f844",
+      "token_name": "Moon Tile",
+      "token_symbol": "MOONTILE",
+      "token_decimals": 18,
+      "logo_url": "https://raw.githubusercontent.com/EkuboProtocol/default-tokens/main/assets/moontile-starknet.png",
+      "visibility_priority": 1,
+      "sort_order": 0
     }
   ],
   "bridge_relationships": [
