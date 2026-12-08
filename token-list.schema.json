@@ -85,6 +85,13 @@
             }
           ]
         },
+        "tags": {
+          "description": "Optional canonical token origin tags. Absence means no tag.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "const": "launchy" }
+        },
         "visibility_priority": {
           "type": "integer",
           "minimum": -32768,
