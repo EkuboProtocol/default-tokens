@@ -1,0 +1,39 @@
+{
+  "$schema": "./token-list.schema.json",
+  "tokens": [
+    {
+      "chain_id": "23448594291968334",
+      "token_address": "0x2c9ad61ac1c30899150b4d90c5a5c3542d6bc287725710a2d002f644e7f953",
+      "token_name": "Starknet Cat",
+      "token_symbol": "SCAT",
+      "token_decimals": 18,
+      "total_supply": "1000000000000000000000000000",
+      "logo_url": null,
+      "visibility_priority": -1,
+      "sort_order": -1,
+      "tags": ["launchy"]
+    },
+    {
+      "chain_id": "0x534e5f4d41494e",
+      "token_address": "0x03663d816450FA6d639D9d3e0b72187007d733266D70fC507a20671C32A7bfd1",
+      "token_name": "Launchy",
+      "token_symbol": "LAUNCHY",
+      "token_decimals": 18,
+      "logo_url": "https://raw.githubusercontent.com/EkuboProtocol/default-tokens/main/assets/launchy.svg",
+      "visibility_priority": 1,
+      "sort_order": 0,
+      "tags": ["launchy"]
+    },
+    {
+      "chain_id": "0x534e5f4d41494e",
+      "token_address": "0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+      "token_name": "Starknet Token",
+      "token_symbol": "STRK",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/1b126320-367c-48ed-cf5a-ba7580e49600/logo",
+      "visibility_priority": 3,
+      "sort_order": 2
+    }
+  ],
+  "bridge_relationships": []
+}

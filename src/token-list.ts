@@ -81,20 +81,22 @@ export class TokenAccumulator {
     validateToken(normalizedToken);
 
     const key = tokenKey(normalizedToken.chain_id, normalizedAddress);
-    if (normalizedToken.logo_url) {
-      const candidates = this.logoCandidates.get(key) ?? [];
-      if (!candidates.includes(normalizedToken.logo_url)) {
-        candidates.push(normalizedToken.logo_url);
-        this.logoCandidates.set(key, candidates);
-      }
-    }
+    this.addLogoCandidate(key, normalizedToken.logo_url);
     const normalizedCoinGeckoId = coinGeckoId?.trim();
     if (normalizedCoinGeckoId) {
       const coinGeckoIds = this.coinGeckoIds.get(key) ?? new Set<string>();
       coinGeckoIds.add(normalizedCoinGeckoId);
       this.coinGeckoIds.set(key, coinGeckoIds);
     }
-    if (this.tokens.has(key)) return false;
+    const existing = this.tokens.get(key);
+    if (existing) {
+      if (normalizedToken.tags) {
+        existing.tags = [
+          ...new Set([...(existing.tags ?? []), ...normalizedToken.tags]),
+        ];
+      }
+      return false;
+    }
 
     this.tokens.set(key, normalizedToken);
     this.provenance.set(key, {
@@ -104,6 +106,14 @@ export class TokenAccumulator {
       source_url: sourceUrl,
     });
     return true;
+  }
+
+  private addLogoCandidate(key: string, logo: string | null): void {
+    if (!logo) return;
+    const candidates = this.logoCandidates.get(key) ?? [];
+    if (candidates.includes(logo)) return;
+    candidates.push(logo);
+    this.logoCandidates.set(key, candidates);
   }
 }
 
