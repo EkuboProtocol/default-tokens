@@ -4210,6 +4210,26 @@
       "logo_url": "https://raw.githubusercontent.com/EkuboProtocol/default-tokens/main/assets/moontile-starknet.png",
       "visibility_priority": 1,
       "sort_order": 0
+    },
+    {
+      "chain_id": "0x534e5f4d41494e",
+      "logo_url": "https://starknet.xn--syr-2na.xyz/api/img/QmVQ6XeXG9ouKxkxNzGw9G9h3UDViyY73j4Jk1RPuJzEaC",
+      "sort_order": 0,
+      "token_address": "0x7d1149f91453beeccb0d8becd69157cd3fba3ad39a877cec9600dba5c151a1",
+      "token_decimals": 18,
+      "token_name": "SYR0",
+      "token_symbol": "SYR0",
+      "visibility_priority": 0
+    },
+    {
+      "chain_id": "0x534e5f4d41494e",
+      "logo_url": "https://starknet.xn--syr-2na.xyz/api/img/QmbFteKkcaEgX1cJUqLsyGWaE9528vfUwx7i3CtupTPz2K",
+      "sort_order": 0,
+      "token_address": "0x0598e13ab72e8e6933201077b73dd4cbd0ab88f5825dc25a3b2d22d8b147d4fd",
+      "token_decimals": 18,
+      "token_name": "MicroCAT",
+      "token_symbol": "MICROCAT",
+      "visibility_priority": 0
     }
   ],
   "bridge_relationships": [
