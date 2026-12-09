@@ -1,10 +1,16 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import postgres, { type TransactionSql } from "postgres";
+import {
+  hasLaunchyOriginView,
+  launchyOnlyKeys,
+  LAUNCHY_TOKEN_CLASSES,
+} from "../src/launchy";
 import { validateTokenListSchema } from "../src/schema";
 import {
   assertHostedLogos,
   parseInteger,
+  tokenKey,
   validateBridgeRelationships,
   validateTokenList,
 } from "../src/token-list";
@@ -12,6 +18,7 @@ import type {
   BridgeRelationship,
   Token,
   TokenListDocument,
+  TokenProvenance,
 } from "../src/types";
 
 const root = resolve(import.meta.dir, "..");
@@ -21,7 +28,8 @@ async function readJson<T>(path: string): Promise<T> {
 }
 
 export function databaseTokenRows(tokens: Token[]) {
-  return tokens.map((token) => ({
+  // The export is a snapshot; the indexer's canonical origin view is the live authority.
+  return tokens.map(({ tags: _tags, ...token }) => ({
     ...token,
     chain_id: parseInteger(token.chain_id, "chain ID").toString(),
     token_address: parseInteger(
@@ -33,7 +41,7 @@ export function databaseTokenRows(tokens: Token[]) {
   }));
 }
 
-async function syncTokens(
+export async function syncTokens(
   sql: TransactionSql,
   tokens: Token[],
 ): Promise<number> {
@@ -66,6 +74,59 @@ async function syncTokens(
     count += result.count;
   }
   return count;
+}
+
+export function partitionTokenRows(
+  tokens: Token[],
+  provenance: TokenProvenance[],
+) {
+  const only = launchyOnlyKeys(provenance);
+  const independent: Token[] = [];
+  const launchy: Token[] = [];
+  for (const token of tokens) {
+    if (only.has(tokenKey(token.chain_id, token.token_address))) {
+      if (token.tags?.[0] !== "launchy" || token.visibility_priority !== -1) {
+        throw new Error(
+          `Invalid Launchy-only export row: ${token.token_address}`,
+        );
+      }
+      launchy.push(token);
+    } else {
+      independent.push(token);
+    }
+  }
+  return { independent, launchy };
+}
+
+export async function syncLaunchyTokens(
+  sql: TransactionSql,
+  tokens: Token[],
+): Promise<number> {
+  if (tokens.length === 0) return 0;
+  if (!(await hasLaunchyOriginView(sql))) {
+    throw new Error(
+      "Cannot synchronize Launchy-only rows before the canonical origin view is installed",
+    );
+  }
+  // Recheck the keys against live proof. A stale export can neither restore an
+  // orphaned launch nor change a record already owned by another source.
+  const result = await sql`
+    INSERT INTO erc20_tokens (chain_id, token_address, token_symbol, token_name,
+      token_decimals, logo_url, visibility_priority, sort_order, total_supply, circulating_supply)
+    SELECT r.chain_id, r.token_address, r.token_symbol, r.token_name,
+      r.token_decimals, r.logo_url, -1, r.sort_order, r.total_supply, r.circulating_supply
+    FROM jsonb_to_recordset(${sql.json(databaseTokenRows(tokens))}) AS r (
+      chain_id int8, token_address numeric, token_symbol text, token_name text,
+      token_decimals int2, logo_url text, sort_order int2, total_supply numeric, circulating_supply numeric
+    )
+    WHERE EXISTS (
+      SELECT 1 FROM starknet_launchy_origin_v1 o
+      WHERE (o.chain_id, o.token_address) = (r.chain_id, r.token_address)
+        AND o.origin = 'launchy' AND o.token_class = ANY(${LAUNCHY_TOKEN_CLASSES}::numeric[])
+    )
+    ON CONFLICT (chain_id, token_address) DO NOTHING
+  `;
+  return result.count;
 }
 
 export type BridgeRelationshipRow = {
@@ -375,10 +436,14 @@ async function main(): Promise<void> {
     process.env.CLOUDFLARE_IMAGES_VARIANT ?? "logo",
   );
 
+  const provenance = await readJson<TokenProvenance[]>("token-sources.json");
+  const { independent, launchy } = partitionTokenRows(tokens, provenance);
   const sql = postgres(connectionString, { connect_timeout: 10 });
   try {
     const result = await sql.begin(async (transaction) => ({
-      tokens: await syncTokens(transaction, tokens),
+      tokens:
+        (await syncTokens(transaction, independent)) +
+        (await syncLaunchyTokens(transaction, launchy)),
       relationships: await syncBridgeRelationships(transaction, relationships),
       stale: await syncStaleTokens(transaction, tokens),
     }));

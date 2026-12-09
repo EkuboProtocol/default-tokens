@@ -130,6 +130,8 @@ Generation uses first-source-wins precedence:
 3. The standard token lists in their declared order in `src/sources.ts`.
 4. CoinGecko Pro token lists for explicitly mapped production chains.
 5. AVNU's Starknet lists.
+6. [Indexed Launchy factory launches](docs/launchy-origin.md). Launchy-only tokens
+   enter the metadata export at `-1`; the origin tag is independent of precedence.
 
 Because the first source wins, a wrong field in an upstream list is corrected
 with a curated row rather than by reordering sources. Upstream lists do

@@ -31,6 +31,11 @@ import {
 import { linksFromTokenList, type ProvenancedLink } from "../src/bridges";
 import { fetchJson, isRateLimited } from "../src/fetch-json";
 import {
+  addLaunchyTokens,
+  previousIndependentTokens,
+  readLaunchyTokens,
+} from "../src/launchy";
+import {
   COINGECKO_PRO_API_BASE_URL,
   COINGECKO_PRO_TOKEN_LISTS,
   COINGECKO_SUPPLY_PLATFORMS,
@@ -59,6 +64,7 @@ import type {
   StandardTokenList,
   Token,
   TokenListDocument,
+  TokenProvenance,
   TokenSource,
 } from "../src/types";
 
@@ -413,9 +419,18 @@ async function addAvnuTokens(accumulator: TokenAccumulator): Promise<string[]> {
   return skippedSources;
 }
 
-async function addRegisteredTokens(
+async function addIndexedTokens(
   accumulator: TokenAccumulator,
-): Promise<void> {
+  previous: Token[],
+): Promise<Token[]> {
+  if (withoutRegistrations) {
+    if (previous.some((token) => token.tags?.includes("launchy"))) {
+      throw new Error(
+        "Cannot replace a tagged export with --without-registrations",
+      );
+    }
+    return [];
+  }
   const connectionString = process.env.PG_CONNECTION_STRING;
   if (!connectionString) {
     throw new Error(
@@ -465,6 +480,7 @@ async function addRegisteredTokens(
       );
     }
     console.log(`Added ${added} onchain-registered tokens`);
+    return await readLaunchyTokens(sql, previous);
   } finally {
     await sql.end({ timeout: 5 });
   }
@@ -495,11 +511,16 @@ async function main(): Promise<void> {
   const listLinks: ProvenancedLink[] = [];
 
   for (const token of curatedDocument.tokens) {
+    if (token.tags)
+      throw new Error("Curated tokens cannot assign indexed origin tags");
     accumulator.add(token, CURATED_SOURCE.name, CURATED_SOURCE.url);
   }
   console.log(`Loaded ${accumulator.tokens.size} curated tokens`);
 
-  if (!withoutRegistrations) await addRegisteredTokens(accumulator);
+  const launchyTokens = await addIndexedTokens(
+    accumulator,
+    previousDocument.tokens,
+  );
 
   const skippedSources = await addRemoteTokenLists(accumulator, listLinks);
 
@@ -528,7 +549,10 @@ async function main(): Promise<void> {
     }
     const backfill = backfillPreviousTokens(
       accumulator,
-      previousDocument.tokens,
+      previousIndependentTokens(
+        previousDocument.tokens,
+        await readJson<TokenProvenance[]>("token-sources.json"),
+      ),
       PREVIOUS_OUTPUT_SOURCE.name,
       PREVIOUS_OUTPUT_SOURCE.url,
     );
@@ -537,6 +561,9 @@ async function main(): Promise<void> {
     );
   }
 
+  console.log(
+    `Added ${addLaunchyTokens(accumulator, launchyTokens)} Launchy-only tokens`,
+  );
   const tokens = [...accumulator.tokens.values()];
   const previousMarketCache = await readJson<CoinGeckoMarketCache>(
     "coingecko-markets.json",

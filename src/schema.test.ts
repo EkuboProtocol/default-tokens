@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import launchySample from "../docs/launchy-origin.sample.json";
 import { validateTokenListSchema } from "./schema";
 
 const validDocument = {
@@ -30,6 +31,23 @@ const validDocument = {
 
 test("schema accepts tokens and bridge relationships in one document", () => {
   expect(() => validateTokenListSchema(validDocument)).not.toThrow();
+  expect(() => validateTokenListSchema(launchySample)).not.toThrow();
+});
+
+test("schema accepts only a nonempty, unique list of known origin tags", () => {
+  const document = structuredClone(validDocument);
+  Object.assign(document.tokens[0], { tags: ["launchy"] });
+  expect(() => validateTokenListSchema(document)).not.toThrow();
+  for (const tags of [
+    [],
+    ["unknown"],
+    ["launchy", "launchy"],
+    "launchy",
+    null,
+  ]) {
+    Object.assign(document.tokens[0], { tags });
+    expect(() => validateTokenListSchema(document)).toThrow();
+  }
 });
 
 test("schema rejects unknown token fields", () => {

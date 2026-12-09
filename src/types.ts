@@ -9,7 +9,10 @@ export type Token = {
   logo_url: string | null;
   visibility_priority: number;
   sort_order: number;
+  tags?: TokenTag[];
 };
+
+export type TokenTag = "launchy";
 
 export const BRIDGE_RELATIONSHIP_KINDS = [
   "canonical_bridge",
