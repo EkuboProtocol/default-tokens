@@ -50,6 +50,12 @@ import {
 } from "../src/sources";
 import { validateTokenListSchema } from "../src/schema";
 import {
+  applyStarknetLiquidityRule,
+  describeStarknetDemotion,
+  fetchStarknetMarketData,
+  restorePreviousStarknetDemotions,
+} from "../src/starknet-liquidity";
+import {
   TokenAccumulator,
   assertHostedLogos,
   backfillPreviousTokens,
@@ -486,6 +492,46 @@ async function addIndexedTokens(
   }
 }
 
+async function applyStarknetVisibility(
+  tokens: Token[],
+  accumulator: TokenAccumulator,
+  previousTokens: Token[],
+): Promise<void> {
+  let marketData;
+  try {
+    marketData = await fetchStarknetMarketData();
+  } catch (error) {
+    const restored = restorePreviousStarknetDemotions(tokens, previousTokens);
+    console.warn(
+      `Skipping the Starknet liquidity rule: ${error instanceof Error ? error.message : String(error)}. ` +
+        `Kept ${restored} demotions from the previous generated list.`,
+    );
+    return;
+  }
+  const curatedKeys = new Set(
+    [...accumulator.provenance.entries()]
+      .filter(
+        ([, provenance]) => provenance.source_name === CURATED_SOURCE.name,
+      )
+      .map(([key]) => key),
+  );
+  const demotions = applyStarknetLiquidityRule(tokens, marketData, curatedKeys);
+  console.log(
+    `Demoted ${demotions.length} Starknet tokens without a price or Ekubo liquidity`,
+  );
+  for (const demotion of demotions) {
+    const line = describeStarknetDemotion(demotion);
+    // A curated token is a deliberate choice: surface its demotion as a
+    // workflow warning so it is reviewed, and either fixed at the source or
+    // exempted in STARKNET_LIQUIDITY_EXEMPTIONS.
+    if (demotion.curated) {
+      console.warn(`::warning title=Curated Starknet token demoted::${line}`);
+    } else {
+      console.log(`  ${line}`);
+    }
+  }
+}
+
 async function main(): Promise<void> {
   const curatedDocument = await readJson<TokenListDocument>(
     "curated-tokens.json",
@@ -565,6 +611,7 @@ async function main(): Promise<void> {
     `Added ${addLaunchyTokens(accumulator, launchyTokens)} Launchy-only tokens`,
   );
   const tokens = [...accumulator.tokens.values()];
+  await applyStarknetVisibility(tokens, accumulator, previousDocument.tokens);
   const previousMarketCache = await readJson<CoinGeckoMarketCache>(
     "coingecko-markets.json",
     emptyMarketCache(),
