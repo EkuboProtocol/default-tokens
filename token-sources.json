@@ -10387,6 +10387,12 @@
   },
   {
     "chain_id": "23448594291968334",
+    "token_address": "0x191b15ee41d11903f2ddb9b48ca630301a1cfb3cf1d4eab4ae6816039574668",
+    "source_name": "Ekubo onchain token registrations",
+    "source_url": "latest_token_registrations_view"
+  },
+  {
+    "chain_id": "23448594291968334",
     "token_address": "0x724acce63e7eb7a67440c254541623f90d08a2f65c9360202d34f58a5c5ff44",
     "source_name": "Ekubo onchain token registrations",
     "source_url": "latest_token_registrations_view"
@@ -17192,6 +17198,18 @@
   {
     "chain_id": "23448594291968334",
     "token_address": "0x7c5c519dfa2ef903a9d328d78e5d791117c7e7f7c90b50edc42c72bf79eda0a",
+    "source_name": "Ekubo onchain token registrations",
+    "source_url": "latest_token_registrations_view"
+  },
+  {
+    "chain_id": "23448594291968334",
+    "token_address": "0x5d69237188baf8b7f66ce7dcef6e78be153b13857e99809f6d2d4f8aa29374a",
+    "source_name": "Ekubo onchain token registrations",
+    "source_url": "latest_token_registrations_view"
+  },
+  {
+    "chain_id": "23448594291968334",
+    "token_address": "0x6bb92920e51c09c1e8542eeb64d258370f9f1eebd319d5b8cf47eeabc40962d",
     "source_name": "Ekubo onchain token registrations",
     "source_url": "latest_token_registrations_view"
   },
