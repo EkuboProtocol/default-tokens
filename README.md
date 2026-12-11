@@ -186,6 +186,31 @@ invalid, ambiguous, or unavailable value remains `null`. Consumers compute FDV
 and market cap as `usd_price * raw_supply / 10 ^ token_decimals` and should
 preserve the distinction between unknown and zero.
 
+## Starknet liquidity rule
+
+On Starknet, the token picker should lead with tokens people can actually
+trade on Ekubo. After every source is merged, the updater reads Ekubo's
+Starknet USD prices (`/tokens/prices`) and per-token pool balances
+(`/overview/tvl`) from `https://prod-api.ekubo.org`, and demotes any Starknet
+token at visibility priority 1 or higher to priority 0 when either:
+
+- it has no USD price from Ekubo, or
+- its balance across Ekubo's Starknet pools is worth less than
+  `STARKNET_MIN_LIQUIDITY_USD` ($1,000) at that price.
+
+The rule is in `src/starknet-liquidity.ts` and applies to Starknet only; on
+other chains Ekubo is one venue among many, so Ekubo liquidity does not say
+whether a token belongs in the picker. Demoted tokens drop to 0 rather than -1
+so they stay searchable and keep being priced (Ekubo's Starknet price
+fetchers only price tokens at 0 and above). Each run starts from the source
+priority, so a token is promoted again once its price and liquidity return.
+
+Curated tokens are demoted too, but every curated demotion is reported as a
+workflow warning (`Curated Starknet token demoted`). To keep one visible,
+add it to `STARKNET_LIQUIDITY_EXEMPTIONS` with the reason. If the Ekubo API
+cannot be read, or answers with no prices or balances, the run keeps the
+previous list's demotions instead of demoting or promoting anything.
+
 ## Token jurisdiction policy
 
 `jurisdiction-policy/ekubo-token-jurisdictions-v2.json` is the token
