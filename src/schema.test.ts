@@ -38,10 +38,13 @@ test("schema accepts only a nonempty, unique list of known origin tags", () => {
   const document = structuredClone(validDocument);
   Object.assign(document.tokens[0], { tags: ["launchy"] });
   expect(() => validateTokenListSchema(document)).not.toThrow();
+  Object.assign(document.tokens[0], { tags: ["launchy", "qubyt"] });
+  expect(() => validateTokenListSchema(document)).not.toThrow();
   for (const tags of [
     [],
     ["unknown"],
     ["launchy", "launchy"],
+    ["qubyt", "qubyt"],
     "launchy",
     null,
   ]) {

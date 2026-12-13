@@ -124,5 +124,10 @@ export function previousIndependentTokens(
       (token) =>
         !launchyOnly.has(tokenKey(token.chain_id, token.token_address)),
     )
-    .map(({ tags: _tags, ...token }) => token);
+    .map(({ tags, ...token }) => {
+      // Launchy origin comes only from the live view; list-sourced tags such
+      // as `qubyt` are restored with the rest of the previous row.
+      const kept = tags?.filter((tag) => tag !== "launchy");
+      return kept?.length ? { ...token, tags: kept } : token;
+    });
 }
