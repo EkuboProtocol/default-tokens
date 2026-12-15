@@ -17436,6 +17436,12 @@
     "source_url": "latest_token_registrations_view"
   },
   {
+    "chain_id": "23448594291968334",
+    "token_address": "0x1bfa886f0a40b92fb65be3f9f5d927073a4c687449aa0d48e18a51da9bc3582",
+    "source_name": "Ekubo onchain token registrations",
+    "source_url": "latest_token_registrations_view"
+  },
+  {
     "chain_id": "1",
     "token_address": "0x4B948d64dE1F71fCd12fB586f4c776421a35b3eE",
     "source_name": "Uniswap Default Token List",
