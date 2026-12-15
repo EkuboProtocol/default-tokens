@@ -30,6 +30,7 @@ import {
 } from "../src/bridge-sources";
 import { linksFromTokenList, type ProvenancedLink } from "../src/bridges";
 import { fetchJson, isRateLimited } from "../src/fetch-json";
+import { addQubytTokens, QUBYT_SOURCE } from "../src/qubyt";
 import {
   addLaunchyTokens,
   previousIndependentTokens,
@@ -406,6 +407,22 @@ async function addAvnuSource(
   return added;
 }
 
+async function addQubytList(accumulator: TokenAccumulator): Promise<string[]> {
+  try {
+    const list = await fetchJson<StandardTokenList>(
+      QUBYT_SOURCE.name,
+      QUBYT_SOURCE.url,
+    );
+    console.log(
+      `Added ${addQubytTokens(accumulator, list)} tokens from ${QUBYT_SOURCE.name}`,
+    );
+    return [];
+  } catch (error) {
+    warnSourceSkipped(QUBYT_SOURCE.name, error);
+    return [QUBYT_SOURCE.name];
+  }
+}
+
 async function addAvnuTokens(accumulator: TokenAccumulator): Promise<string[]> {
   const skippedSources: string[] = [];
   const trackedAvnuAddresses = new Set<string>();
@@ -584,6 +601,7 @@ async function main(): Promise<void> {
   skippedSources.push(...skippedCoinGecko);
 
   skippedSources.push(...(await addAvnuTokens(accumulator)));
+  skippedSources.push(...(await addQubytList(accumulator)));
 
   const bridgeSources = await collectBridgeSourceLinks();
 

@@ -12,7 +12,7 @@ export type Token = {
   tags?: TokenTag[];
 };
 
-export type TokenTag = "launchy";
+export type TokenTag = "launchy" | "qubyt";
 
 export const BRIDGE_RELATIONSHIP_KINDS = [
   "canonical_bridge",
