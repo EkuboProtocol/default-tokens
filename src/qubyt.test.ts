@@ -1,6 +1,12 @@
 import { expect, test } from "bun:test";
 import { previousIndependentTokens } from "./launchy";
-import { addQubytTokens, QUBYT_SOURCE } from "./qubyt";
+import {
+  addQubytTokens,
+  QUBYT_SOURCE,
+  readQubytLaunches,
+  starknetCaller,
+  type StarknetCall,
+} from "./qubyt";
 import { CURATED_SOURCE } from "./sources";
 import { TokenAccumulator, tokenKey } from "./token-list";
 import type { StandardTokenListToken, Token } from "./types";
@@ -10,6 +16,10 @@ const MAIN =
 const DEX =
   "0x0254a3b61e824c8493275cf7d6520a9e6d0e87efb698cb484e33bef0ed3e3264";
 const STARKNET = "23448594291968334";
+// Every address used below counts as launched unless a test says otherwise.
+const launched = new Set(
+  ["0xaa", "0xab", "0xa1", "0xa2", "0xa3"].map((a) => BigInt(a).toString()),
+);
 
 function row(address: string, launcher = MAIN): StandardTokenListToken {
   return {
@@ -34,14 +44,16 @@ const listed: Token = {
   sort_order: 0,
 };
 
-test("adds Ekubo-pool launches at -1 with the qubyt tag", () => {
+test("adds confirmed Ekubo-pool launches at 0 with the qubyt tag", () => {
   const accumulator = new TokenAccumulator();
-  expect(addQubytTokens(accumulator, { tokens: [row("0x0aa")] })).toBe(1);
+  expect(
+    addQubytTokens(accumulator, { tokens: [row("0x0aa")] }, launched),
+  ).toBe(1);
   const key = tokenKey(STARKNET, "0xaa");
   expect(accumulator.tokens.get(key)).toMatchObject({
     chain_id: STARKNET,
-    visibility_priority: -1,
-    sort_order: -1,
+    visibility_priority: 0,
+    sort_order: 0,
     logo_url: "https://qubyt.fun/ipfs/logo",
     tags: ["qubyt"],
   });
@@ -52,21 +64,55 @@ test("reads only reviewed launchers on Starknet mainnet", () => {
   const accumulator = new TokenAccumulator();
   const otherChain = { ...row("0xa3"), chainId: 1 };
   const noLauncher = { ...row("0xa2"), extensions: { launchpad: "Qubyt" } };
-  const added = addQubytTokens(accumulator, {
-    tokens: [row("0xa1", DEX), noLauncher, otherChain, row("bad")],
-  });
+  const added = addQubytTokens(
+    accumulator,
+    {
+      tokens: [row("0xa1", DEX), noLauncher, otherChain, row("bad")],
+    },
+    launched,
+  );
   expect(added).toBe(0);
   expect(accumulator.tokens.size).toBe(0);
 });
 
+test("skips rows no reviewed launcher launched onchain", () => {
+  const accumulator = new TokenAccumulator();
+  expect(
+    addQubytTokens(accumulator, { tokens: [row("0xbad")] }, launched),
+  ).toBe(0);
+  expect(accumulator.tokens.size).toBe(0);
+});
+
+test("raises a hidden listed token to 0 and tags it", () => {
+  const accumulator = new TokenAccumulator();
+  accumulator.add(
+    { ...listed, visibility_priority: -1, sort_order: -1 },
+    "Onchain token registrations",
+    "https://registry",
+  );
+  addQubytTokens(accumulator, { tokens: [row("0xab")] }, launched);
+  expect(accumulator.tokens.get(tokenKey(STARKNET, "0xab"))).toMatchObject({
+    token_name: "Listed",
+    visibility_priority: 0,
+    sort_order: -1,
+    tags: ["qubyt"],
+  });
+});
+
 test("tags an already listed token without changing it", () => {
   const accumulator = new TokenAccumulator();
-  accumulator.add(listed, "AVNU Starknet tokens", "https://avnu");
-  expect(addQubytTokens(accumulator, { tokens: [row("0xab")] })).toBe(0);
+  accumulator.add(
+    { ...listed, visibility_priority: 2 },
+    "AVNU Starknet tokens",
+    "https://avnu",
+  );
+  expect(addQubytTokens(accumulator, { tokens: [row("0xab")] }, launched)).toBe(
+    0,
+  );
   const token = accumulator.tokens.get(tokenKey(STARKNET, "0xab"));
   expect(token).toMatchObject({
     token_name: "Listed",
-    visibility_priority: 0,
+    visibility_priority: 2,
     logo_url: "https://example.com/listed.png",
     tags: ["qubyt"],
   });
@@ -75,7 +121,7 @@ test("tags an already listed token without changing it", () => {
 test("never tags curated rows", () => {
   const accumulator = new TokenAccumulator();
   accumulator.add(listed, CURATED_SOURCE.name, CURATED_SOURCE.url);
-  addQubytTokens(accumulator, { tokens: [row("0xab")] });
+  addQubytTokens(accumulator, { tokens: [row("0xab")] }, launched);
   expect(accumulator.tokens.get(tokenKey(STARKNET, "0xab"))?.tags).toBe(
     undefined,
   );
@@ -91,6 +137,33 @@ test("previous output keeps the qubyt tag and drops launchy", () => {
 
 test("rejects a document without a token array", () => {
   expect(() =>
-    addQubytTokens(new TokenAccumulator(), {} as { tokens: [] }),
+    addQubytTokens(new TokenAccumulator(), {} as { tokens: [] }, launched),
   ).toThrow("did not return a token list");
+});
+
+test("reads every launch from each reviewed launcher", async () => {
+  const seen: StarknetCall[][] = [];
+  const launches = await readQubytLaunches(async (calls) => {
+    seen.push(calls);
+    // First batch: launch_count per launcher (2, then 0 for the rest).
+    if (seen.length === 1)
+      return calls.map((_, i) => [i === 0 ? "0x2" : "0x0"]);
+    return calls.map((call) => [
+      `0x${(0xf0n + BigInt(call.calldata[0] ?? "0")).toString(16)}`,
+    ]);
+  });
+  expect(seen[1]?.map((call) => call.calldata)).toEqual([["0x0"], ["0x1"]]);
+  expect([...launches]).toEqual(["240", "241"]);
+});
+
+test("the RPC caller fails on a missing result", async () => {
+  const call = starknetCaller("https://rpc.invalid", (async () =>
+    Response.json([
+      { id: 0, error: { code: 40 } },
+    ])) as unknown as typeof fetch);
+  let failed = false;
+  await call([{ contract: "0x1", selector: "0x2", calldata: [] }]).catch(() => {
+    failed = true;
+  });
+  expect(failed).toBe(true);
 });
