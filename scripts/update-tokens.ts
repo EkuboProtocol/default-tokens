@@ -30,7 +30,12 @@ import {
 } from "../src/bridge-sources";
 import { linksFromTokenList, type ProvenancedLink } from "../src/bridges";
 import { fetchJson, isRateLimited } from "../src/fetch-json";
-import { addQubytTokens, QUBYT_SOURCE } from "../src/qubyt";
+import {
+  addQubytTokens,
+  QUBYT_SOURCE,
+  readQubytLaunches,
+  starknetCaller,
+} from "../src/qubyt";
 import {
   addLaunchyTokens,
   previousIndependentTokens,
@@ -409,12 +414,12 @@ async function addAvnuSource(
 
 async function addQubytList(accumulator: TokenAccumulator): Promise<string[]> {
   try {
-    const list = await fetchJson<StandardTokenList>(
-      QUBYT_SOURCE.name,
-      QUBYT_SOURCE.url,
-    );
+    const [list, launched] = await Promise.all([
+      fetchJson<StandardTokenList>(QUBYT_SOURCE.name, QUBYT_SOURCE.url),
+      readQubytLaunches(starknetCaller()),
+    ]);
     console.log(
-      `Added ${addQubytTokens(accumulator, list)} tokens from ${QUBYT_SOURCE.name}`,
+      `Added ${addQubytTokens(accumulator, list, launched)} tokens from ${QUBYT_SOURCE.name} (${launched.size} launches onchain)`,
     );
     return [];
   } catch (error) {

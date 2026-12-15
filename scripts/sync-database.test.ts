@@ -22,6 +22,7 @@ test("normalizes both supply fields for database insertion", () => {
       logo_url: null,
       visibility_priority: 1,
       sort_order: 0,
+      tags: ["launchy", "qubyt"],
     },
     {
       chain_id: "2",
@@ -40,12 +41,15 @@ test("normalizes both supply fields for database insertion", () => {
     token_address: "16",
     total_supply: "1000000",
     circulating_supply: "750000",
+    list_tags: ["qubyt"],
   });
+  expect(rowWithSupplies).not.toHaveProperty("tags");
   expect(rowWithoutSupplies).toMatchObject({
     chain_id: "2",
     token_address: "32",
     total_supply: null,
     circulating_supply: null,
+    list_tags: [],
   });
 });
 

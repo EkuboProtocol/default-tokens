@@ -28,9 +28,12 @@ async function readJson<T>(path: string): Promise<T> {
 }
 
 export function databaseTokenRows(tokens: Token[]) {
-  // The export is a snapshot; the indexer's canonical origin view is the live authority.
-  return tokens.map(({ tags: _tags, ...token }) => ({
+  // The export is a snapshot; the indexer's canonical origin view is the live
+  // authority for `launchy`. Other tags come from reviewed source lists and are
+  // stored as `list_tags`.
+  return tokens.map(({ tags, ...token }) => ({
     ...token,
+    list_tags: (tags ?? []).filter((tag) => tag !== "launchy"),
     chain_id: parseInteger(token.chain_id, "chain ID").toString(),
     token_address: parseInteger(
       token.token_address,
@@ -61,7 +64,8 @@ export async function syncTokens(
         visibility_priority = EXCLUDED.visibility_priority,
         sort_order = EXCLUDED.sort_order,
         total_supply = EXCLUDED.total_supply,
-        circulating_supply = EXCLUDED.circulating_supply
+        circulating_supply = EXCLUDED.circulating_supply,
+        list_tags = EXCLUDED.list_tags
       WHERE erc20_tokens.token_name IS DISTINCT FROM EXCLUDED.token_name
          OR erc20_tokens.token_symbol IS DISTINCT FROM EXCLUDED.token_symbol
          OR erc20_tokens.token_decimals IS DISTINCT FROM EXCLUDED.token_decimals
@@ -70,6 +74,7 @@ export async function syncTokens(
          OR erc20_tokens.sort_order IS DISTINCT FROM EXCLUDED.sort_order
          OR erc20_tokens.total_supply IS DISTINCT FROM EXCLUDED.total_supply
          OR erc20_tokens.circulating_supply IS DISTINCT FROM EXCLUDED.circulating_supply
+         OR erc20_tokens.list_tags IS DISTINCT FROM EXCLUDED.list_tags
     `;
     count += result.count;
   }

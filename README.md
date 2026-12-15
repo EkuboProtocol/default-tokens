@@ -130,9 +130,10 @@ Generation uses first-source-wins precedence:
 3. The standard token lists in their declared order in `src/sources.ts`.
 4. CoinGecko Pro token lists for explicitly mapped production chains.
 5. AVNU's Starknet lists.
-6. [Qubyt's launchpad token list](docs/qubyt-origin.md), limited to tokens from
-   reviewed Qubyt launchers that trade in plain Ekubo pools. Qubyt-only tokens
-   enter at `-1` with `tags: ["qubyt"]`; a token already listed gains only the tag.
+6. [Qubyt's launchpad token list](docs/qubyt-origin.md), limited to tokens that
+   reviewed Qubyt launchers launched onchain into plain Ekubo pools. They are
+   listed at `0` (searchable, not default) with `tags: ["qubyt"]`; a token
+   already listed gains the tag and is raised to `0` if it was hidden.
 7. [Indexed Launchy factory launches](docs/launchy-origin.md). Launchy-only tokens
    enter the metadata export at `-1`; the origin tag is independent of precedence.
 
