@@ -4203,6 +4203,16 @@
     },
     {
       "chain_id": "0x534e5f4d41494e",
+      "token_address": "0x044e0672fd5e50de73696693d3d9eebf3a06490d8b0012b6f0203c0d5325eccc",
+      "token_name": "Qubyt",
+      "token_symbol": "QBYT",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/07d2ef846936cac78ff64964f7ca374bed3ea4c463c0686f7ba92190a5db1895/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "0x534e5f4d41494e",
       "token_address": "0x04f914958a70f19e58bd02fef8b7e4058d2356e3d9baa276580f936317f5f844",
       "token_name": "Moon Tile",
       "token_symbol": "MOONTILE",
