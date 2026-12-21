@@ -4203,10 +4203,10 @@
     },
     {
       "chain_id": "23448594291968334",
-      "address": "0x06e5418d88d036edaffc698c99e805c73e37c594ef7ba797318d275263d84037",
-      "name": "STARWars",
-      "symbol": "STARWARS",
-      "decimals": 18,
+      "token_address": "0x06e5418d88d036edaffc698c99e805c73e37c594ef7ba797318d275263d84037",
+      "token_name": "STARWars",
+      "token_symbol": "STARWARS",
+      "token_decimals": 18,
       "logo_url": "https://fast.image.delivery/wpzwgca.png?source=image.delivery"
     },
     {
