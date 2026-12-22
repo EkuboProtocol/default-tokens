@@ -4210,6 +4210,546 @@
       "logo_url": "https://raw.githubusercontent.com/EkuboProtocol/default-tokens/main/assets/moontile-starknet.png",
       "visibility_priority": 1,
       "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x004B506865409877C9fA29bfb1ebA929984B9bbC",
+      "token_name": "Global Dollar",
+      "token_symbol": "USDG",
+      "token_decimals": 6,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/628653f20f9ad657fe86318ef1113936575fbb3397b7040aa183aae739b68dd9/logo",
+      "visibility_priority": 3,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x5E817F2AbCCB9095585D26c2a3ce234a440574Fc",
+      "token_name": "Frontier Stable Token",
+      "token_symbol": "FRNT",
+      "token_decimals": 6,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/6d77022e8365646b54587ffcecde4835ee8c549b28d3c8ef82ee8722f3d648f2/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x26C358F7c5fEdB20a6ddEf108cD91Efb6B8Da0Cb",
+      "token_name": "Stable Mint USD",
+      "token_symbol": "USDSM",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/099c0180a9442fb422a631933b918ba1590334cedd335bc46436a32983be8b04/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
+      "token_name": "AUSD",
+      "token_symbol": "AUSD",
+      "token_decimals": 6,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/ed8a2315216d777460b883066878c4d31f5728c16fef7d76ad16fcf6e598373d/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x93b346b6BC2548dA6A1E7d98E9a421B42541425b",
+      "token_name": "Liquity USD",
+      "token_symbol": "LUSD",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/5d884849004670bfba7685aa46242a4ed028a83caadfc2f61852e7f8a1305573/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8",
+      "token_name": "Bridged USDC",
+      "token_symbol": "USDC.e",
+      "token_decimals": 6,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/0922a472d9ad44c04c64b28d9106a38d3e8737297f2604bb302318ea93d81a68/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x6491c05A82219b8D1479057361ff1654749b876b",
+      "token_name": "USDS Stablecoin",
+      "token_symbol": "USDS",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/061c48c858df220c9cadcbc202d0fbd417edf8c262ae33959c395218c9529fd7/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",
+      "token_name": "Dai Stablecoin",
+      "token_symbol": "DAI",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/309bf3f4b5c302b0da4d3e14ede2948762d7b4cb93bfb3768a7697f8ed288f89/logo",
+      "visibility_priority": 1,
+      "sort_order": 5
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x5979d7b546e38e414f7e9822514be443a4800529",
+      "token_name": "Wrapped liquid staked Ether 2.0",
+      "token_symbol": "wstETH",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/301ce5629692870c4b5dac2396698e5c41659947c4654df03b6e4692d2581bee/logo",
+      "visibility_priority": 1,
+      "sort_order": 1
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+      "token_name": "Rocket Pool ETH",
+      "token_symbol": "rETH",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/a9617898b5534f5190dcc1a43c75aa06445cc9e42aa40ed144d33277f8632690/logo",
+      "visibility_priority": 1,
+      "sort_order": 1
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x35751007a407ca6feffe80b3cb397736d2cf4dbe",
+      "token_name": "Wrapped eETH",
+      "token_symbol": "weETH",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/7c78a1f22e06a6fb6d21fd64aada5338988d00ecc69125708a2bd95bee32bb5e/logo",
+      "visibility_priority": 1,
+      "sort_order": 1
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x7dff72693f6a4149b17e7c6314655f6a9f7c8b33",
+      "token_name": "Gho Token",
+      "token_symbol": "GHO",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/abe52d67e9f156db3972f281ab7fff40326c01ebc419d82c2637b2b187b4c3e2/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+      "token_name": "USDe",
+      "token_symbol": "USDe",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/410a93558034a8899ec96c052a53fa458c018ff52007b1c4e907cd79442ff31b/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
+      "token_name": "Ethena Staked USDe",
+      "token_symbol": "sUSDe",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/d1fced4af4c7ea4de4199ab0d4b49491aef60b4eb0aaeecc06bd821f2d33699e/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x498bf2b1e120fed3ad3d42ea2165e9b73f99c1e5",
+      "token_name": "Curve.Fi USD Stablecoin",
+      "token_symbol": "crvUSD",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/b57d4302f687bc8f4a6531c75fad3a786980a2e4aa349de3d1b7379bf94d1a9b/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xddb46999f8891663a8f2828d25298f70416d7610",
+      "token_name": "sUSDS",
+      "token_symbol": "sUSDS",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/490c225af547a8226abd5ddd24629311c5750d1d8700003977c053a57d59020e/logo",
+      "visibility_priority": 1,
+      "sort_order": 3
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xaeaeed23478c3a4b798e4ed40d8b7f41366ae861",
+      "token_name": "Ankr Network",
+      "token_symbol": "ANKR",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/986d2e8a61ca0152c846c1c25d834ab00cae3d2f2db3f22f6f37bac25b925173/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x1bfc5d35bf0f7B9e15dc24c78b8C02dbC1e95447",
+      "token_name": "Ankr",
+      "token_symbol": "ANKR",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/45a57b3837cc69454df9d9b5726cc01e46e21f097a85fb08cfaa9141825ae4d2/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x7f9fbf9bdd3f4105c478b996b648fe6e828a1e98",
+      "token_name": "ApeCoin",
+      "token_symbol": "APE",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/952af3df2f1e33b97d3a65e4377ea7eabe3a3d9b40d1ef8ba80524c7b439cc77/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x74885b4D524d497261259B38900f54e6dbAd2210",
+      "token_name": "ApeCoin",
+      "token_symbol": "APE",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/2b367241bbd03feb2d3497a6285cf3e905c72aa0314889383ccd50ef4105731c/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xc87b37a581ec3257b734886d9d3a581f5a9d056c",
+      "token_name": "Aethir Token",
+      "token_symbol": "ATH",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/7060b12003c0f1335f9615351d0787bb503be13dd204e8707b70bd3734a0c3ff/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xc7dEf82Ba77BAF30BbBc9b6162DC075b49092fb4",
+      "token_name": "Aethir Token",
+      "token_symbol": "ATH",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/2db3631dece9313e07656446649e5486d3a439897c5578691803cef6a84f1126/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x1b896893dfc86bb67cf57767298b9073d2c1ba2c",
+      "token_name": "PancakeSwap Token",
+      "token_symbol": "Cake",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/099241cc9bc0d47080b85b6e7939225245c64154a0cbcf68f6cb154c3b542fa4/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xCdc343ebf71e38F003eD6c80171F5B8D7cF58860",
+      "token_name": "PancakeSwap",
+      "token_symbol": "Cake",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/8d6c052e3333544528aa3a1faac9b45d76f0fcecbbf487d927ec3593f53160ac/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x58538e6a46e07434d7e7375bc268d3cb839c0133",
+      "token_name": "Ethena",
+      "token_symbol": "ENA",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/e3904ad41ac314a2e1d0ff138aed2959de6e092b83a57fca47c0d7d5c5c12dac/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xdf8F0c63D9335A0AbD89F9F752d293A98EA977d8",
+      "token_name": "Ethena",
+      "token_symbol": "ENA",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/5efa15c40b42f8b0d634d72694a5ba471421401936e8936b6cd9f238935d89a9/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x7189fb5b6504bbff6a852b13b7b82a3c118fdc27",
+      "token_name": "ether.fi governance token",
+      "token_symbol": "ETHFI",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/353334e3e807ffcf8799ed0bcbbfae0b7660f12bd1d1d14c6ea378543b8db7f9/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x07D65C18CECbA423298c0aEB5d2BeDED4DFd5736",
+      "token_name": "Ether.fi",
+      "token_symbol": "ETHFI",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/b1c71e9fcc6ae5d81728fe24c333118829c27dd2cf9d60de02af9cef9cc7a758/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xe7e7e741c23a4767831a56a8c99f522c5ac1e7e7",
+      "token_name": "Everything",
+      "token_symbol": "EV",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/44cce7315414ba300167f16fcafa662ef574cb52f4573bb004a45d00d11a1973/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x37058C4b45fdfc8953fB453dA4d6D83670ecDF9d",
+      "token_name": "Everything",
+      "token_symbol": "EV",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/59c5c93db8b6e6b61e5aadcb88759bee3bc1cc2fc991b241b6efe291098a7125/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x17fc002b466eec40dae837fc4be5c67993ddbd6f",
+      "token_name": "Legacy Frax Dollar",
+      "token_symbol": "FRAX",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/7f3e657ad101674e10f535718ca995216e632f00c9db44ae88df6974ac4d6aef/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x7468a5d8E02245B00E8C0217fCE021C70Bc51305",
+      "token_name": "Frax",
+      "token_symbol": "FRAX",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/65b5d444644999dd4b96e74d5cf76349420e090cb75bcd62c90a17892941d91e/logo",
+      "visibility_priority": 0,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x9d2f299715d94d8a7e6f5eaa8e654e8c74a988a7",
+      "token_name": "Frax Share",
+      "token_symbol": "FXS",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/67d473e07487d87ef2c08f4ad2d56ea54776b315db5d2506c5b316f52f822bb2/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xd9f9d2Ee2d3EFE420699079f16D9e924affFdEA4",
+      "token_name": "Frax Share",
+      "token_symbol": "FXS",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/eda4e76492912cda15a834fc809f1e6c42a954b9ae079751889713b1e0c5a299/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x46777c76dbbe40fabb2aab99e33ce20058e76c59",
+      "token_name": "Layer3",
+      "token_symbol": "L3",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/74000891cc1be4cfa8f21d7809aa9636f589d28ef729284b460410461c6fcbc1/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xF03a553Fbcb2F52DAaE15170347830e5d3D16096",
+      "token_name": "Layer3",
+      "token_symbol": "L3",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/569e629def592dbdda9f95a0fbfd347c07ca5d011a759b9f156338711a52ad86/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x40bd670a58238e6e230c430bbb5ce6ec0d40df48",
+      "token_name": "Morpho",
+      "token_symbol": "MORPHO",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/1f35960c271c1fd58eadd5337852b7dd3235fbe175e756468c4e60108a5d27d3/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xE390C0B46bd723995BE02640E6F1e1c802F620AC",
+      "token_name": "Morpho Token",
+      "token_symbol": "MORPHO",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/2dbb8804e50303ec983d0e5487e109e07a51b1262c5579ff1d376affffe9367d/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x25d887ce7a35172c62febfd67a1856f20faebb00",
+      "token_name": "Pepe",
+      "token_symbol": "PEPE",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/d05178939359301f3e9d2ce59123180be07597cf45559b6fe0937d958f1af1fe/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x35E6A59F786d9266c7961eA28c7b768B33959cbB",
+      "token_name": "Pepe",
+      "token_symbol": "PEPE",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/128ed1c08781a52d0885b851ba3aeded99a7d90cca66fa2bde473b2380efd7bf/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x46850ad61c2b7d64d08c9c754f45254596696984",
+      "token_name": "PayPal USD",
+      "token_symbol": "PYUSD",
+      "token_decimals": 6,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/37c0d014ef5ce6f38d25ca7dd095853ab99bef68b897c602b16a482e797ad63c/logo",
+      "visibility_priority": 1,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x327006c8712FE0AbdbbD55B7999DB39b0967342E",
+      "token_name": "PayPal USD",
+      "token_symbol": "PYUSD",
+      "token_decimals": 6,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/c20dcc1374eb65719ec40fd6401c5cd8258461ff254b9fcaf6ebafd170bd6c44/logo",
+      "visibility_priority": 0,
+      "sort_order": 4
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xe649e6a1f2afc63ca268c2363691cecaf75cf47c",
+      "token_name": "iExec RLC",
+      "token_symbol": "RLC",
+      "token_decimals": 9,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/e41fe9db909d46956df68307c7cc52e27b589ee34ddeb10417247e945f3e9770/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xE575586566b02A16338c199c23cA6d295D794e66",
+      "token_name": "iExec RLC",
+      "token_symbol": "RLC",
+      "token_decimals": 9,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/f11b8fbde6b450f593a0aedb8f871ce5b277d67a1f1c051897cdbd6cb0577747/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x6694340fc020c5e6b96567843da2df01b2ce1eb6",
+      "token_name": "StargateToken",
+      "token_symbol": "STG",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/cc7666bbbb80f7bcf67d3628d9a8226e70e605985a04611a64d39e1bf15a24a7/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xe018C7a3d175Fb0fE15D70Da2c874d3CA16313EC",
+      "token_name": "Stargate Finance",
+      "token_symbol": "STG",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/38b685f6cf53ac2b5cb18346bb6d2176620eed2d853ad8f7afeabc842a849b5f/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x080f6aed32fc474dd5717105dba5ea57268f46eb",
+      "token_name": "Synapse",
+      "token_symbol": "SYN",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/7a44a98006d6060a72baddb6988b3f70e7e58a88c4ad6ddc21b7b7abffa75b23/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x1bCfc0B4eE1471674cd6A9F6B363A034375eAD84",
+      "token_name": "Synapse",
+      "token_symbol": "SYN",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/7ac55c8429327cdae4da3aa733ec817270b986afedccf9fdf9aa9ff4e4072235/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x6c84a8f1c29108f47a79964b5fe888d4f4d0de40",
+      "token_name": "tBTC",
+      "token_symbol": "tBTC",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/f2b18d1d000a53b8ee5ca0efa43e97f4d022ff87068aa6f35e7343d02eabba27/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x7E2a1eDeE171C5B19E6c54D73752396C0A572594",
+      "token_name": "tBTC",
+      "token_symbol": "tBTC",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/4a111585f23f9472bff28fc24567395c538910f6fe2e2c19ce6d4269c5cd687c/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0x6fbbbd8bfb1cd3986b1d05e7861a0f62f87db74b",
+      "token_name": "Vision",
+      "token_symbol": "VSN",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/bb8a51823b37125bdfd363f0a3825d0a3b64797f2f5552d0b3f45302b7c11501/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xf78493Cee6cD8Ecfc32FAa6187D4249F3922AB2c",
+      "token_name": "Vision",
+      "token_symbol": "VSN",
+      "token_decimals": 18,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/94b1a6e9f72096014ef5fe6dc4b130b259eac0074cec2e0dedd4d1213310dc1c/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xe333e7754a2dc1e020a162ecab019254b9dab653",
+      "token_name": "XSGD",
+      "token_symbol": "XSGD",
+      "token_decimals": 6,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/2e53935e2ebe156951f89e2f6d7dceac56f80bfb1baf704e38c54bbd9e7a4cf1/logo",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
+      "chain_id": "42161",
+      "token_address": "0xa05245Ade25cC1063EE50Cf7c083B4524c1C4302",
+      "token_name": "XSGD",
+      "token_symbol": "XSGD",
+      "token_decimals": 6,
+      "logo_url": "https://imagedelivery.net/0xPAQaDtnQhBs8IzYRIlNg/token-logos/ba9111b2e7b7d0065e6af5f17516eac6a520fd3b6e4c0b80e9412c1d9d931a92/logo",
+      "visibility_priority": 0,
+      "sort_order": 0
     }
   ],
   "bridge_relationships": [

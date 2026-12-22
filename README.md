@@ -190,6 +190,15 @@ invalid, ambiguous, or unavailable value remains `null`. Consumers compute FDV
 and market cap as `usd_price * raw_supply / 10 ^ token_decimals` and should
 preserve the distinction between unknown and zero.
 
+## Arbitrum gateway copies
+
+The Uniswap default list names a generated gateway address on Arbitrum One for
+many Ethereum tokens, including coins whose project uses another deployment
+there (PYUSD, tBTC, APE). When CoinGecko maps the coin to that other address and
+it holds more supply, `curated-tokens.json` lists the deployment in use at
+priority 1 and the gateway copy at 0, so the copy stays searchable.
+`src/arbitrum-visibility.test.ts` pins those pairs.
+
 ## Starknet liquidity rule
 
 On Starknet, the token picker should lead with tokens people can actually
