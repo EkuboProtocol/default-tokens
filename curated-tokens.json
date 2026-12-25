@@ -1527,7 +1527,8 @@
       "token_name": "KuboFun",
       "token_symbol": "KUBO",
       "token_decimals": 18,
-      "logo_url": "https://i.postimg.cc/PJ9dYDky/image-8996e265.png",
+      "total_supply": "1000000000000000000000000000",
+      "logo_url": "https://raw.githubusercontent.com/EkuboProtocol/default-tokens/main/assets/kubofun-starknet.png",
       "visibility_priority": 0,
       "sort_order": 0
     },
@@ -3454,7 +3455,7 @@
     {
       "chain_id": "4663",
       "token_address": "0x84cab63bc87912e71ad199ff14a0ba45de68fef8",
-      "token_name": "SK Hynix \u2022 Robinhood Token",
+      "token_name": "SK Hynix • Robinhood Token",
       "token_symbol": "SKYHY",
       "token_decimals": 18,
       "logo_url": "https://raw.githubusercontent.com/EkuboProtocol/default-tokens/main/assets/robinhood-stocks/SKHY-3dea6de5.png",
