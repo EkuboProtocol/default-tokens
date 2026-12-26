@@ -20,6 +20,8 @@ const LAUNCHERS = [
   0x5c2617dd49979aaaa1d308d59a3dec6a6c33876b183910c37bd77da8fd6c27bn, // any Qubyt token pair
   0x71a6d3738b31ba58d8be75df8ce1326e44f2afade83cf018517673dd17f2bcfn, // wSPYx pair
   0x3039793e301720137ac2dd4660ca62b1456f7313f32a93164b308e0d4d05c4en, // special
+  0x4c3bd457c318607d28a05b4422e792d5307d1ccdeb6dd039d247311e9726950n, // main v3
+  0x3350bbdfccf03f101257e6d9d9b4906b0a6f8923e5acd91cfdcf262f751d701n, // any Qubyt token pair v3
 ];
 
 export const QUBYT_EKUBO_LAUNCHERS = new Set(LAUNCHERS.map(String));
