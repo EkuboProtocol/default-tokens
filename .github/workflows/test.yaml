@@ -18,12 +18,10 @@ jobs:
     name: Format, lint, types, unit tests and validation
     runs-on: ubuntu-latest
     steps:
-      # An explicit version lets setup run without reading the checkout.
-      - parallel:
-          - uses: actions/checkout@v4
-          - uses: oven-sh/setup-bun@v2
-            with:
-              bun-version: 1.5.0
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
       - run: bun ci
 
       # These checks only read the source tree, so they run at the same time.
