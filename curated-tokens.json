@@ -4213,6 +4213,16 @@
       "sort_order": 0
     },
     {
+      "chain_id": "23448594291968334",
+      "token_address": "0x06e5418d88d036edaffc698c99e805c73e37c594ef7ba797318d275263d84037",
+      "token_name": "STARWars",
+      "token_symbol": "STARWARS",
+      "token_decimals": 18,
+      "logo_url": "https://fast.image.delivery/wpzwgca.png?source=image.delivery",
+      "visibility_priority": 1,
+      "sort_order": 0
+    },
+    {
       "chain_id": "0x534e5f4d41494e",
       "token_address": "0x04f914958a70f19e58bd02fef8b7e4058d2356e3d9baa276580f936317f5f844",
       "token_name": "Moon Tile",
